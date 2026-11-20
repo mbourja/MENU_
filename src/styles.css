@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  background: #000;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* ---- animations (same as the live Happy Days site) ---- */
+@keyframes fade-in {
+  0% { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glow {
+  0%, to { opacity: 1; filter: drop-shadow(0 0 12px #39ff1466); }
+  50% { opacity: 0.92; filter: drop-shadow(0 0 24px #39ff1499); }
+}
+@keyframes gradient {
+  0%, to { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+@keyframes border-glow-rotate {
+  0% { --glow-angle: 0deg; }
+  to { --glow-angle: 360deg; }
+}
+
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.animate-fade-in { animation: 0.8s ease-out forwards fade-in; }
+.animate-fade-in-delay { opacity: 0; animation: 0.8s ease-out 0.3s forwards fade-in; }
+.animate-fade-in-delay-2 { opacity: 0; animation: 0.8s ease-out 0.6s forwards fade-in; }
+.animate-slide-up { animation: 1s ease-out forwards slide-up; }
+.animate-slide-up-delay { opacity: 0; animation: 1s ease-out 0.2s forwards slide-up; }
+.animate-glow { will-change: opacity, filter; animation: 3s ease-in-out infinite glow; }
+.animate-gradient { will-change: opacity; animation: 8s infinite gradient; }
+
+/* rotating neon border around the page frame / cards */
+.animated-border-glow { position: relative; }
+.animated-border-glow:before {
+  content: "";
+  border-radius: inherit;
+  background: conic-gradient(from var(--glow-angle), transparent 0%, #39ff1470 10%, transparent 20%, transparent 100%);
+  pointer-events: none;
+  z-index: 50;
+  padding: 1px;
+  animation: 6s linear infinite border-glow-rotate;
+  position: absolute;
+  top: -1px; right: -1px; bottom: -1px; left: -1px;
+  -webkit-mask-image: linear-gradient(#fff 0 0), linear-gradient(#fff 0 0);
+  -webkit-mask-position: 0 0, 0 0;
+  -webkit-mask-size: auto, auto;
+  -webkit-mask-repeat: repeat, repeat;
+  -webkit-mask-clip: content-box, border-box;
+  -webkit-mask-origin: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.animated-border-glow:after {
+  content: "";
+  border-radius: inherit;
+  background: conic-gradient(from var(--glow-angle), transparent 0%, #39ff142e 10%, transparent 20%, transparent 100%);
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: -1;
+  animation: 6s linear infinite border-glow-rotate;
+  position: absolute;
+  top: -4px; right: -4px; bottom: -4px; left: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-fade-in-delay,
+  .animate-fade-in-delay-2,
+  .animate-slide-up,
+  .animate-slide-up-delay,
+  .animate-glow,
+  .animate-gradient,
+  .animated-border-glow:before,
+  .animated-border-glow:after {
+    animation: none;
+    opacity: 1;
+  }
+}
