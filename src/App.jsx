@@ -200,7 +200,7 @@ function AgeGate({ onConfirm }) {
   );
 }
 
-function Header({ onMenu }) {
+function Header({ menuOpen, onMenu }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -212,7 +212,7 @@ function Header({ onMenu }) {
 
   return (
     <header className={`w-full transition-colors duration-300 ${scrolled ? "bg-black/95 backdrop-blur" : "bg-black"}`}>
-      <div className="relative flex items-center justify-between px-[10px] py-12 text-white sm:px-6">
+      <div className="relative flex items-center justify-between px-[10px] py-[clamp(1.5rem,5vw,3rem)] text-white sm:px-6">
         <div className="flex items-center gap-2">
           <a href="https://instagram.com/happydays" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center transition hover:text-[#39FF14]">
             <InstagramIcon className="h-6 w-6" />
@@ -220,7 +220,7 @@ function Header({ onMenu }) {
         </div>
 
         <a href="#top" aria-label="Happy Days home" className="absolute left-1/2 flex -translate-x-1/2 justify-center">
-          <Logo className="h-[80px] w-auto object-contain sm:h-[102px] lg:h-[133px]" />
+          <Logo className="h-[clamp(64px,18vw,102px)] w-auto object-contain lg:h-[133px]" />
         </a>
 
         <div className="flex items-center gap-1 sm:gap-2">
@@ -229,6 +229,8 @@ function Header({ onMenu }) {
             type="button"
             onClick={onMenu}
             aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
             className="flex h-9 w-9 items-center justify-center transition hover:text-[#39FF14] sm:h-10 sm:w-10"
           >
             <MenuIcon className="h-6 w-6" />
@@ -272,6 +274,7 @@ function MobileMenu({ open, onClose }) {
     <div className="fixed inset-0 z-[950] bg-black/80 backdrop-blur-sm" onClick={onClose}>
       <div
         role="dialog"
+        id="site-menu"
         aria-modal="true"
         aria-label={t("nav.menu")}
         className="ml-auto flex h-full w-[86%] max-w-sm flex-col overflow-y-auto border-l border-[#39FF14]/20 bg-black p-6 text-white"
@@ -297,7 +300,7 @@ function SectionTitle({ eyebrow, title, text }) {
   return (
     <div className="mb-9 max-w-3xl">
       <div className="mb-3 animate-fade-in text-xs font-bold uppercase tracking-[0.35em] text-[#39FF14]">{eyebrow}</div>
-      <h2 className="animate-gradient animate-slide-up bg-[length:200%_auto] bg-gradient-to-r from-white via-[#39FF14] to-white bg-clip-text text-4xl font-black uppercase leading-none tracking-tight text-transparent sm:text-5xl">
+      <h2 className="animate-gradient animate-slide-up bg-[length:200%_auto] bg-gradient-to-r from-white via-[#39FF14] to-white bg-clip-text text-[clamp(2rem,8vw,2.25rem)] font-black uppercase leading-none tracking-tight text-transparent sm:text-5xl">
         {title}
       </h2>
       {text && <p className="mt-5 animate-fade-in-delay text-base leading-7 text-white/65">{text}</p>}
@@ -324,10 +327,10 @@ function CinematicHero() {
           <div className="mb-5 inline-flex animate-fade-in rounded-full border border-[#39FF14]/25 bg-[#39FF14]/10 px-4 py-2 text-sm font-bold text-[#39FF14] backdrop-blur">
             {t("hero.badge")}
           </div>
-          <h1 className="animate-glow animate-slide-up text-6xl font-black uppercase leading-[0.88] tracking-tight text-[#39FF14] sm:text-7xl lg:text-8xl">
+          <h1 className="animate-glow animate-slide-up text-[clamp(3rem,15vw,3.75rem)] font-black uppercase leading-[0.88] tracking-tight text-[#39FF14] sm:text-7xl lg:text-8xl">
             {t("hero.title1")}
           </h1>
-          <h2 className="animate-slide-up-delay bg-gradient-to-r from-white to-white/60 bg-clip-text text-5xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <h2 className="animate-slide-up-delay bg-gradient-to-r from-white to-white/60 bg-clip-text text-[clamp(2.5rem,12.5vw,3.75rem)] font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
             {t("hero.title2")}
           </h2>
           <p className="mt-6 max-w-xl animate-fade-in-delay text-lg font-medium leading-8 text-white/70">
@@ -656,7 +659,7 @@ export default function App() {
       {verified && (
         <div id="top" className="min-h-screen bg-black p-2 sm:p-4">
           <div className="animated-border-glow mx-auto max-w-[1500px] overflow-hidden rounded-[2.2rem] border border-[#39FF14]/25 bg-black shadow-[0_40px_100px_rgba(0,0,0,0.7)] sm:rounded-[3rem]">
-            <Header onMenu={() => setMenuOpen(true)} />
+            <Header menuOpen={menuOpen} onMenu={() => setMenuOpen(true)} />
             <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
 
             <main>
