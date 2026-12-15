@@ -134,11 +134,11 @@ function LangDropdown() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-bold tracking-wider text-white/80 transition hover:border-[#39FF14]/40 hover:text-[#39FF14]"
+        className="flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-2 py-1.5 text-xs font-bold tracking-wider text-white/80 transition hover:border-[#39FF14]/40 hover:text-[#39FF14] sm:px-3"
         aria-label="Select language"
       >
         <GlobeIcon className="h-3.5 w-3.5" />
-        {lang.toUpperCase()}
+        <span className="hidden min-[420px]:inline">{lang.toUpperCase()}</span>
       </button>
       {open && (
         <div className="absolute right-0 top-full mt-1 z-50 min-w-[120px] max-h-[320px] overflow-y-auto overflow-hidden rounded-xl border border-white/15 bg-black/95 shadow-xl backdrop-blur">
@@ -217,27 +217,19 @@ function Header({ onMenu }) {
           <a href="https://instagram.com/happydays" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center transition hover:text-[#39FF14]">
             <InstagramIcon className="h-6 w-6" />
           </a>
-          <button
-            type="button"
-            onClick={onMenu}
-            aria-label="Open menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 transition hover:border-[#39FF14]/40 hover:text-[#39FF14] lg:hidden"
-          >
-            <MenuIcon className="h-5 w-5" />
-          </button>
         </div>
 
         <a href="#top" aria-label="Happy Days home" className="absolute left-1/2 flex -translate-x-1/2 justify-center">
-          <Logo className="h-[102px] w-auto object-contain lg:h-[133px]" />
+          <Logo className="h-[80px] w-auto object-contain sm:h-[102px] lg:h-[133px]" />
         </a>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <LangDropdown />
           <button
             type="button"
             onClick={onMenu}
             aria-label="Open menu"
-            className="flex h-10 w-10 items-center justify-center transition hover:text-[#39FF14]"
+            className="flex h-9 w-9 items-center justify-center transition hover:text-[#39FF14] sm:h-10 sm:w-10"
           >
             <MenuIcon className="h-6 w-6" />
           </button>
@@ -249,6 +241,21 @@ function Header({ onMenu }) {
 
 function MobileMenu({ open, onClose }) {
   const { t } = useLang();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const links = [
@@ -262,8 +269,14 @@ function MobileMenu({ open, onClose }) {
   ];
 
   return (
-    <div className="fixed inset-0 z-[950] bg-black/80 backdrop-blur-sm">
-      <div className="ml-auto flex h-full w-[86%] max-w-sm flex-col overflow-y-auto border-l border-[#39FF14]/20 bg-black p-6 text-white">
+    <div className="fixed inset-0 z-[950] bg-black/80 backdrop-blur-sm" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("nav.menu")}
+        className="ml-auto flex h-full w-[86%] max-w-sm flex-col overflow-y-auto border-l border-[#39FF14]/20 bg-black p-6 text-white"
+        onClick={(event) => event.stopPropagation()}
+      >
         <div className="mb-8 flex items-center justify-between">
           <Logo className="h-[92px] w-auto object-contain" />
           <button onClick={onClose} aria-label="Sluit menu" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#39FF14]/25 bg-[#39FF14]/10 text-2xl text-[#39FF14]">
@@ -303,7 +316,7 @@ function CinematicHero() {
       <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-black/80 via-black/50 to-black/25" />
       <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-[200px] bg-gradient-to-b from-black/80 via-black/50 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 z-[3] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.08] mix-blend-overlay" />
+      <div className="pointer-events-none absolute inset-0 z-[3] bg-[url('/noise.svg')] opacity-[0.08] mix-blend-overlay" />
       <div className="pointer-events-none absolute left-1/2 top-1/3 z-[4] h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[#39FF14]/20 blur-[130px]" />
 
       <div className="relative z-10 mx-auto flex min-h-[45vh] max-w-7xl items-start px-5 pb-6 pt-20 sm:px-8 lg:px-14 lg:pb-8">
