@@ -214,7 +214,7 @@ function Header({ menuOpen, onMenu }) {
     <header className={`w-full transition-colors duration-300 ${scrolled ? "bg-black/95 backdrop-blur" : "bg-black"}`}>
       <div className="relative flex items-center justify-between px-[10px] py-[clamp(1.5rem,5vw,3rem)] text-white sm:px-6">
         <div className="flex items-center gap-2">
-          <a href="https://instagram.com/happydays" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center transition hover:text-[#39FF14]">
+          <a href="https://instagram.com/happydaysamsterdam" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center transition hover:text-[#39FF14]">
             <InstagramIcon className="h-6 w-6" />
           </a>
         </div>
